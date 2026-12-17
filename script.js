@@ -4,12 +4,10 @@ const SHOP_INFO = {
   phoneDisplay: "+91 98765 43210",
   timings: "Mon–Sun, 8:00 AM – 10:00 PM",
   address: "Chitradurga, Karnataka",
-  license: "Update with real license no."
+  license: "DL No: Pending verification"
 };
 
-const API_URL = "http://localhost:8080/api/items";
-
-let inventory = [
+const inventory = [
   {
     name: "Prescription Medicines",
     category: "Medicines",
@@ -52,25 +50,52 @@ let inventory = [
   }
 ];
 
-function buildWhatsAppUrl(message) {
-  return `https://wa.me{SHOP_INFO.whatsapp}?text=${encodeURIComponent(message)}`;
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
 }
 
-document.getElementById("shopName").textContent = SHOP_INFO.name;
-document.getElementById("footerShopName").textContent = SHOP_INFO.name;
-document.getElementById("shopTimings").textContent = SHOP_INFO.timings;
-document.getElementById("shopAddress").textContent = SHOP_INFO.address;
-document.getElementById("shopPhone").textContent = SHOP_INFO.phoneDisplay;
-document.getElementById("shopLicense").textContent = SHOP_INFO.license;
-document.getElementById("year").textContent = new Date().getFullYear();
+function setHref(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.href = value;
+}
 
-document.getElementById("heroWaBtn").href = buildWhatsAppUrl(
-  `Hello ${SHOP_INFO.name}, I want to check medicine availability.`
+function buildWhatsAppUrl(message) {
+    return "https://wa.me" + SHOP_INFO.whatsapp + "?text=" + encodeURIComponent(message);
+}
+
+setText("shopName", SHOP_INFO.name);
+setText("footerShopName", SHOP_INFO.name);
+setText("shopTimings", SHOP_INFO.timings);
+setText("shopAddress", SHOP_INFO.address);
+setText("shopLicense", SHOP_INFO.license);
+setText("year", String(new Date().getFullYear()));
+
+const telUrl = "tel:+" + SHOP_INFO.whatsapp;
+setHref("headerCallBtn", telUrl);
+setHref("heroCallBtn", telUrl);
+setHref(
+  "heroWaBtn",
+  buildWhatsAppUrl("Hello " + SHOP_INFO.name + ", I want to check medicine availability.")
 );
-document.getElementById("heroCallBtn").href = `tel:+${SHOP_INFO.whatsapp}`;
+
+const menuBtn = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 let activeCategory = "All";
-
 const chipsEl = document.getElementById("categoryChips");
 const gridEl = document.getElementById("itemGrid");
 const searchEl = document.getElementById("searchInput");
@@ -80,6 +105,7 @@ function getCategories() {
 }
 
 function renderChips() {
+  if (!chipsEl) return;
   chipsEl.innerHTML = "";
   getCategories().forEach((cat) => {
     const btn = document.createElement("button");
@@ -96,7 +122,8 @@ function renderChips() {
 }
 
 function renderItems() {
-  const query = searchEl.value.trim().toLowerCase();
+  if (!gridEl) return;
+  const query = searchEl ? searchEl.value.trim().toLowerCase() : "";
   const filtered = inventory.filter((item) => {
     const matchesCategory = activeCategory === "All" || item.category === activeCategory;
     const matchesQuery =
@@ -131,9 +158,11 @@ function renderItems() {
     desc.textContent = item.desc;
 
     const link = document.createElement("a");
-    link.className = "btn btn-primary";
-    link.textContent = "Ask Availability";
-    link.href = buildWhatsAppUrl(`Hello ${SHOP_INFO.name}, is "${item.name}" available right now?`);
+    link.className = "btn btn-rect btn-primary btn-sm";
+    link.textContent = "Ask Availability ↗";
+    link.href = buildWhatsAppUrl(
+      "Hello " + SHOP_INFO.name + ', is "' + item.name + '" available right now?'
+    );
     link.target = "_blank";
     link.rel = "noopener";
 
@@ -142,35 +171,23 @@ function renderItems() {
   });
 }
 
-async function loadInventory() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4000);
-    const res = await fetch(API_URL, { signal: controller.signal });
-    clearTimeout(timer);
-    if (!res.ok) throw new Error("API unavailable");
-    const data = await res.json();
-    if (Array.isArray(data) && data.length > 0) {
-      inventory = data;
-    }
-  } catch (err) {
-    // Fallback: keep showing built-in inventory if the backend is down
-  }
-  renderChips();
-  renderItems();
+if (searchEl) {
+  searchEl.addEventListener("input", renderItems);
 }
 
-searchEl.addEventListener("input", renderItems);
+const inquiryForm = document.getElementById("inquiryForm");
+if (inquiryForm) {
+  inquiryForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("custName").value.trim();
+    const items = document.getElementById("custItems").value.trim();
+    const url = buildWhatsAppUrl(
+      "Hello " + SHOP_INFO.name + ", my name is " + name + ". Please check availability for:\n" + items
+    );
+    window.open(url, "_blank", "noopener");
+    inquiryForm.reset();
+  });
+}
 
-document.getElementById("inquiryForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("custName").value.trim();
-  const items = document.getElementById("custItems").value.trim();
-  const url = buildWhatsAppUrl(
-    `Hello ${SHOP_INFO.name}, my name is ${name}. Please check availability for:\n${items}`
-  );
-  window.open(url, "_blank", "noopener");
-  e.target.reset();
-});
-
-loadInventory();
+renderChips();
+renderItems();
