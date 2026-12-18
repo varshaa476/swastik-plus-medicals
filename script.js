@@ -1,11 +1,13 @@
 const SHOP_INFO = {
   name: "Swastik Plus Medicals",
-  whatsapp: "919876543210",
-  phoneDisplay: "+91 98765 43210",
+  whatsapp: "918431501637",
+  phoneDisplay: "+91 84315 01637",
   timings: "Mon–Sun, 8:00 AM – 10:00 PM",
   address: "Chitradurga, Karnataka",
   license: "DL No: Pending verification"
 };
+
+const SHEET_URL = "";
 
 const inventory = [
   {
@@ -61,7 +63,7 @@ function setHref(id, value) {
 }
 
 function buildWhatsAppUrl(message) {
-    return "https://wa.me" + SHOP_INFO.whatsapp + "?text=" + encodeURIComponent(message);
+  return "https:/" + "/wa.me/" + SHOP_INFO.whatsapp + "?text=" + encodeURIComponent(message);
 }
 
 setText("shopName", SHOP_INFO.name);
@@ -181,11 +183,22 @@ if (inquiryForm) {
     e.preventDefault();
     const name = document.getElementById("custName").value.trim();
     const items = document.getElementById("custItems").value.trim();
+
+    if (SHEET_URL.includes("/exec")) {
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name, items })
+      }).catch(() => {});
+    }
+
     const url = buildWhatsAppUrl(
       "Hello " + SHOP_INFO.name + ", my name is " + name + ". Please check availability for:\n" + items
     );
-    window.open(url, "_blank", "noopener");
     inquiryForm.reset();
+    window.location.href = url;
   });
 }
 
