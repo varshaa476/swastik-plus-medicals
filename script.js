@@ -182,6 +182,7 @@ if (inquiryForm) {
   inquiryForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
     const items = document.getElementById("custItems").value.trim();
 
     if (SHEET_URL.includes("/exec")) {
@@ -190,12 +191,12 @@ if (inquiryForm) {
         mode: "no-cors",
         keepalive: true,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name, items })
+        body: JSON.stringify({ name, phone, items })
       }).catch(() => {});
     }
 
     const url = buildWhatsAppUrl(
-      "Hello " + SHOP_INFO.name + ", my name is " + name + ". Please check availability for:\n" + items
+      "Hello " + SHOP_INFO.name + ", my name is " + name + " (" + phone + "). Please check availability for:\n" + items
     );
     inquiryForm.reset();
     window.location.href = url;

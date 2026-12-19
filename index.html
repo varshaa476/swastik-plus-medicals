@@ -220,15 +220,22 @@
     </div>
   </footer>
 
-  <style>
+    <style>
     @media (max-width: 768px) {
+      .site-header {
+        backdrop-filter: none !important;
+      }
+      #mobileMenu {
+        display: none;
+      }
       #mobileMenu.open {
         display: flex !important;
-        position: fixed;
-        top: 64px;
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
         flex-direction: column;
+        align-items: flex-start;
         background: #ffffff;
         border-bottom: 1px solid #d5e6ef;
         padding: 14px 16px;
@@ -238,7 +245,7 @@
       }
     }
   </style>
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=32"></script>
   <script>
     (function () {
       var btn = document.getElementById("menuToggle");
