@@ -7,7 +7,7 @@ const SHOP_INFO = {
   license: "DL No: Pending verification"
 };
 
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
 
 const inventory = [
   {
@@ -162,11 +162,22 @@ function renderItems() {
     const link = document.createElement("a");
     link.className = "btn btn-rect btn-primary btn-sm";
     link.textContent = "Ask Availability ↗";
-    link.href = buildWhatsAppUrl(
-      "Hello " + SHOP_INFO.name + ', is "' + item.name + '" available right now?'
-    );
-    link.target = "_blank";
-    link.rel = "noopener";
+    link.href = "#inquiry";
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const itemsBox = document.getElementById("custItems");
+      const nameBox = document.getElementById("custName");
+      if (itemsBox) {
+        itemsBox.value = itemsBox.value.trim()
+          ? itemsBox.value.trim() + ", " + item.name
+          : item.name;
+      }
+      const inquirySection = document.getElementById("inquiry");
+      if (inquirySection) {
+        inquirySection.scrollIntoView({ behavior: "smooth" });
+      }
+      if (nameBox) nameBox.focus();
+    });
 
     card.append(badge, title, desc, link);
     gridEl.appendChild(card);
