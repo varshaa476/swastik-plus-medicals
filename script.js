@@ -1,10 +1,10 @@
 const SHOP_INFO = {
   name: "Swastik Plus Medicals",
-  whatsapp: "918431501637",
-  phoneDisplay: "+91 84315 01637",
+  whatsapp: "919113066639",
+  phoneDisplay: "+91 91130 66639",
   timings: "Mon–Sun, 8:00 AM – 10:00 PM",
-  address: "Chitradurga, Karnataka",
-  license: "DL No: Pending verification"
+  address: "Shop No 2, No. 340/340/325, GSS Road, Opp. Kanaka Park, Shikaripura, Shivamogga – 577427",
+  license: "GSTIN: 29EWQPR8385K1Z4"
 };
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
@@ -216,3 +216,40 @@ if (inquiryForm) {
 
 renderChips();
 renderItems();
+const whySection = document.getElementById("why");
+if (whySection) {
+  const whyCards = whySection.querySelectorAll(".why-card");
+
+  const revealWhySection = () => {
+    whySection.classList.add("in-view");
+    whyCards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add("visible");
+      }, 200 + index * 260);
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const whyObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealWhySection();
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    whyObserver.observe(whySection);
+  } else {
+    revealWhySection();
+  }
+}
+const mapQuery = encodeURIComponent(
+  "Swastik Plus Medicals, GSS Road, Opposite Kanaka Park, Shikaripura, Shivamogga, Karnataka 577427"
+);
+const mapsBase = "https://google.com" + "/maps/search/?api=1&query=";
+setHref("mapDirectionsBtn", mapsBase + mapQuery);
+
+

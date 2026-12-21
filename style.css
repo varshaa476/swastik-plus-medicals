@@ -367,19 +367,71 @@ svg {
   color: var(--white);
 }
 
-#why .why-card {
-  background: transparent;
-  border-color: rgba(186, 230, 253, 0.25);
-  color: var(--white);
+/* Slow, smooth heading reveal */
+#why .eyebrow,
+#why .section-title {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
 
-#why .why-card:hover {
+#why.in-view .eyebrow,
+#why.in-view .section-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Exact box style from your screenshot + slow blink-in */
+#why .why-card {
+  background: transparent;
+  border: 1px solid rgba(186, 230, 253, 0.25);
+  border-radius: 6px;
+  padding: 22px;
+  color: var(--white);
+  opacity: 0;
+  transform: scale(0.96);
+  filter: brightness(1.5);
+  transition:
+    opacity 0.75s ease-out,
+    transform 0.75s ease-out,
+    filter 0.85s ease-out,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Visible state */
+#why .why-card.visible {
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(1);
+}
+
+/* Exact hover border glow from your screenshot */
+#why .why-card.visible:hover {
+  transform: translateY(-3px);
   border-color: #7dd3fc;
+  background-color: rgba(125, 211, 252, 0.04);
   box-shadow: none;
+}
+
+#why .why-card h3 {
+  color: var(--white);
 }
 
 #why .why-card p {
   color: #cce3dc;
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #why .eyebrow,
+  #why .section-title,
+  #why .why-card {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
 }
 
 .btn-row {
@@ -697,14 +749,14 @@ line-height: 1.4;
 margin-bottom: 8px;
 }
 #why .why-grid {
-grid-template-columns: repeat(2, 1fr);
-gap: 10px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 #why .why-card {
-padding: 12px;
+  padding: 12px;
 }
 #why .why-card p {
-margin-bottom: 0;
+  margin-bottom: 0;
 }
 .chips {
 flex-wrap: nowrap;
