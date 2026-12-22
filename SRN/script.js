@@ -189,4 +189,48 @@ if (inquiryForm) {
 
 renderChips();
 renderItems();
+const STAMP_GOAL = 5;
+const MIN_BILL_AMOUNT = 3000;
+const STAMP_IMAGE = "image.jpg";
 
+function renderStampCard(earnedCount) {
+  const slotsEl = document.getElementById("stampSlots");
+  if (!slotsEl) return;
+  const capped = Math.min(earnedCount, STAMP_GOAL);
+  slotsEl.innerHTML = "";
+  for (let i = 1; i <= STAMP_GOAL; i++) {
+    const slot = document.createElement("div");
+    if (i <= capped) {
+      slot.className = "stamp-slot earned";
+      const img = document.createElement("img");
+      img.src = STAMP_IMAGE;
+      img.alt = "Verified stamp " + i;
+      slot.appendChild(img);
+    } else {
+      slot.className = "stamp-slot";
+      slot.textContent = String(i);
+    }
+    slotsEl.appendChild(slot);
+  }
+}
+
+renderStampCard(2);
+
+const checkStampBtn = document.getElementById("checkStampBtn");
+if (checkStampBtn) {
+  checkStampBtn.addEventListener("click", () => {
+    const phone = (document.getElementById("stampPhone")?.value || "").replace(/\D/g, "");
+    const statusEl = document.getElementById("stampStatus");
+    if (phone.length !== 10) {
+      renderStampCard(0);
+      if (statusEl) statusEl.textContent = "Please enter a valid 10-digit mobile number.";
+      return;
+    }
+    renderStampCard(2);
+    if (statusEl) {
+      statusEl.textContent =
+        "Preview: stamps count from your 2nd billed order of ₹" +
+        MIN_BILL_AMOUNT.toLocaleString("en-IN") + "+.";
+    }
+  });
+}
