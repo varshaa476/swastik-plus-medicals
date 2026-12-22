@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="style.css?v=34" />
 </head>
 <body class="page-home">
   <header class="site-header">
@@ -170,6 +170,24 @@
         <p class="note">Schedule H and H1 prescription medicines are dispensed only against a valid doctor's prescription.</p>
       </div>
     </section>
+    <section id="stamps" class="section">
+  <div class="container">
+    <p class="eyebrow">Repeat Customer Stamps</p>
+    <h2 class="section-title">Earn a stamp on repeat orders of ₹999+</h2>
+    <p class="section-sub">
+      Your 1st billed order registers your number. From your 2nd visit onward, every billed order of ₹999 or above earns 1 stamp (5 stamps per card).
+    </p>
+
+    <div class="stamp-box">
+      <div class="stamp-controls">
+        <input id="stampPhone" class="search-input" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" />
+        <button id="checkStampBtn" type="button" class="btn btn-rect btn-primary">Check Stamps</button>
+      </div>
+      <div id="stampSlots" class="stamp-grid" aria-live="polite"></div>
+      <p id="stampStatus" class="note">Complete 5 stamps to unlock your repeat customer reward at the counter.</p>
+    </div>
+  </div>
+</section>
 
     <section id="inquiry" class="section cta-band">
       <div class="container cta-grid">
@@ -246,7 +264,7 @@
       }
     }
   </style>
-  <script src="script.js?v=32"></script>
+  <script src="script.js?v=36"></script>
   <script>
     (function () {
       var btn = document.getElementById("menuToggle");
