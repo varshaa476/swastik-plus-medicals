@@ -3,236 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SRN Pharma &amp; Surgical | Pharmaceutical Supplier — Shikaripura</title>
+  <title>Kamma Ventures — Sake of Time and Trust | Shikaripura</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #051826 0%, #082338 50%, #0b2f28 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 20px 24px;
+    }
+
+    .gateway-main {
+      max-width: 960px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+    }
+
+    .gw-kicker {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .gw-title {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      margin: 6px 0;
+      color: #ffffff;
+    }
+
+    .gw-slogan {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 40px;
+    }
+
+    .gw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      text-align: left;
+    }
+
+    .gw-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gw-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+    }
+
+    .gw-card.retail-card:hover { border-color: #6ee7b7; }
+    .gw-card.srn-card:hover { border-color: #38bdf8; }
+
+    .gw-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .gw-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      background: #ffffff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .gw-logo-square {
+      border-radius: 12px;
+    }
+
+    .gw-logo-round {
+      border-radius: 50%;
+      padding: 3px;
+    }
+
+    .gw-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .badge-green { background: #006b54; color: #ffffff; }
+    .badge-blue { background: #0369a1; color: #ffffff; }
+
+    .gw-card h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .gw-card p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .gw-meta {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .gw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 6px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .gw-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-green { background: #006b54; }
+    .btn-blue { background: #0369a1; }
+
+    .gw-footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="#" class="brand">
-        <img src="image.jpg" alt="SRN Logo" class="brand-logo" />
-        <div class="brand-stack">
-          <span id="shopName">SRN PHARMA AND SURGICAL</span>
-          <small>PHARMACEUTICAL SUPPLIER · SHIKARIPURA</small>
+  <main class="gateway-main">
+    <div class="gw-kicker">Welcome To</div>
+    <h1 class="gw-title">KAMMA VENTURES</h1>
+    <div class="gw-slogan">Sake of Time and Trust</div>
+
+    <div class="gw-grid">
+      <article class="gw-card retail-card">
+        <div>
+          <div class="gw-head">
+            <img src="swastik-logo.png" alt="Swastik Plus Medicals Logo" class="gw-logo gw-logo-square" />
+            <span class="gw-badge badge-green">Retail Pharmacy</span>
+          </div>
+          <h2>Swastik Plus Medicals</h2>
+          <p>
+            For families &amp; walk-in customers: daily prescriptions, wellness essentials, baby care, and home surgical items with quick WhatsApp availability checks.
+          </p>
+          <div class="gw-meta">GSS Road, Opp. Kanaka Park, Shikaripura – 577427</div>
         </div>
-      </a>
+        <a href="retail.html" class="gw-btn btn-green">Explore Swastik Plus →</a>
+      </article>
 
-      <nav class="nav-links" id="mobileMenu">
-        <a href="#sectors">Sectors We Supply</a>
-        <a href="#catalog">Supply Range</a>
-        <a href="#why">Why SRN</a>
-        <a href="#inquiry">Bulk Quotation</a>
-        <a href="../index.html" class="retail-link">Swastik Plus Retail ↗</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a id="headerCallBtn" href="tel:+918722208742" class="btn btn-outline btn-sm desktop-only">Call Desk</a>
-        <a id="headerWaBtn" href="#" class="btn btn-primary btn-sm">WhatsApp Desk</a>
-        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO WITH CIRCULAR EMBLEM STICKER -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-inner">
-        <p class="eyebrow">Institutional &amp; Wholesale Medical Supply · Shikaripura</p>
-        <h1 class="hero-title">SRN PHARMA <em>&amp;</em> SURGICAL</h1>
-        <p class="hero-slogan">Pharmaceutical Supplier</p>
-        <p class="hero-copy">
-          Dedicated wholesale and institutional supply of medicines, first-aid essentials, and surgical consumables for <strong>schools, hostels, clinics, nursing homes, hospitals, and retail pharmacies</strong> across Shikaripura and Shivamogga district.
-        </p>
-
-        <div class="btn-row">
-          <a href="#inquiry" class="btn btn-primary">Request Institutional Quotation ↗</a>
-          <a id="mapDirectionsBtn" href="#footerAddress" class="btn btn-outline">Get Directions ↗</a>
+      <article class="gw-card srn-card">
+        <div>
+          <div class="gw-head">
+            <img src="SRN/image.jpg" alt="SRN Pharma and Surgical Emblem" class="gw-logo gw-logo-round" />
+            <span class="gw-badge badge-blue">Pharmaceutical Supplier</span>
+          </div>
+          <h2>SRN Pharma and Surgical</h2>
+          <p>
+            For schools, hostels, clinics, nursing homes, hospitals &amp; pharmacies: bulk medicines, first-aid kits, and surgical consumables with GST &amp; DL billing.
+          </p>
+          <div class="gw-meta">Sarvananda Complex, Shishu Vihar Road, Shikaripura – 577427</div>
         </div>
-
-        <div class="hero-meta">
-          <span id="shopTimings">Mon–Sat, 9:00 AM – 8:30 PM</span>
-          <span class="dot">•</span>
-          <span id="shopLicense">DL: KA-SG1-248990 / 248991 · GSTIN: 29EWQPR8385K1Z4</span>
-        </div>
-      </div>
-
-      <!-- CLIENT'S CIRCULAR EMBLEM STICKER -->
-      <div class="sticker-frame">
-        <img src="image.jpg" alt="SRN Pharma and Surgical Official Emblem" class="sticker-img" />
-      </div>
+        <a href="SRN/index.html" class="gw-btn btn-blue">Explore SRN Pharma →</a>
+      </article>
     </div>
-  </section>
+  </main>
 
-  <!-- SECTORS WE SUPPLY (SCHOOLS, HOSTELS, CLINICS, HOSPITALS) -->
-  <section id="sectors" class="section">
-    <div class="container">
-      <p class="eyebrow">Institutional Supply Network</p>
-      <h2 class="section-title">Who we supply across Shikaripura &amp; Shivamogga.</h2>
-      <p class="section-sub">Reliable batch-verified medical stock and GST-compliant billing tailored to each institution's procurement needs.</p>
-
-      <div class="grid-4">
-        <article class="sector-card">
-          <div class="sector-num">01</div>
-          <h3>Schools &amp; Colleges</h3>
-          <p>Infirmary first-aid kits, fever and minor injury care, ORS hydration packs, and campus hygiene supplies.</p>
-        </article>
-
-        <article class="sector-card">
-          <div class="sector-num">02</div>
-          <h3>Hostels &amp; Campuses</h3>
-          <p>Monthly warden medical stock, antiseptic solutions, dressings, and student health room essentials.</p>
-        </article>
-
-        <article class="sector-card">
-          <div class="sector-num">03</div>
-          <h3>Clinics &amp; Nursing Homes</h3>
-          <p>OPD medicines, disposable syringes, IV sets, surgical gloves, gauze rolls, and diagnostic strips.</p>
-        </article>
-
-        <article class="sector-card">
-          <div class="sector-num">04</div>
-          <h3>Hospitals &amp; Pharmacies</h3>
-          <p>Box- and carton-quantity branded &amp; generic formulations with scheduled local route replenishment.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHOLESALE SUPPLY RANGE -->
-  <section id="catalog" class="section section-alt">
-    <div class="container">
-      <p class="eyebrow">Product Divisions</p>
-      <h2 class="section-title">Search supply categories &amp; build your requirement list</h2>
-      <p class="section-sub">Filter by category or click "Add to Requirement ↗" to include items in your quotation request.</p>
-
-      <div class="controls">
-        <input id="searchInput" class="search-input" type="search" placeholder="Search supplies (e.g., first-aid, syringes, gloves, tablets)..." />
-        <div id="categoryChips" class="chips"></div>
-      </div>
-
-      <div id="itemGrid" class="grid-items"></div>
-    </div>
-  </section>
-
-  <!-- WHY SRN (DARK THEME) -->
-  <section id="why" class="section">
-    <div class="container">
-      <p class="eyebrow eyebrow-light">Why Institutions Choose SRN</p>
-      <h2 class="section-title light-text">Licensed supply. Clear GST documentation.</h2>
-      <div class="grid-3">
-        <div class="why-card">
-          <h3>Licensed &amp; GST Compliant</h3>
-          <p>Registered wholesale distributor (Form 20B &amp; 21B) providing proper GST invoices for school, hostel, and hospital audits.</p>
-        </div>
-        <div class="why-card">
-          <h3>Batch &amp; Expiry Traceability</h3>
-          <p>Direct sourcing from authorized pharmaceutical channels with strict cold-chain and expiry verification.</p>
-        </div>
-        <div class="why-card">
-          <h3>Timely Local Dispatch</h3>
-          <p>Prompt delivery from our Sarvananda Complex hub in Shikaripura to institutions across Shivamogga district.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-   <section id="stamps" class="section">
-  <div class="container">
-    <p class="eyebrow">Repeat Customer Stamps</p>
-    <h2 class="section-title">Earn a stamp on repeat orders of ₹3,000+</h2>
-    <p class="section-sub">
-      Your 1st billed order registers your number. From your 2nd visit onward, every billed order of ₹3,000 or above earns 1 stamp (5 stamps per card).
-    </p>
-
-    <div class="stamp-box">
-      <div class="stamp-controls">
-        <input id="stampPhone" class="search-input" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" />
-        <button id="checkStampBtn" type="button" class="btn btn-primary">Check Stamps</button>
-      </div>
-      <div id="stampSlots" class="stamp-grid" aria-live="polite"></div>
-      <p id="stampStatus" class="note">Complete 5 stamps to unlock your repeat institutional reward at the counter.</p>
-    </div>
-  </div>
-</section>
-
-  <!-- INSTITUTIONAL QUOTATION & BULK INQUIRY FORM -->
-  <section id="inquiry" class="section cta-band">
-    <div class="container cta-grid">
-      <div>
-        <p class="eyebrow eyebrow-light">Direct Supply Desk</p>
-        <h2 class="section-title light-text">Request a wholesale quote or monthly supply order.</h2>
-        <p class="cta-copy">
-          Select your institution type and share your required medicines or surgical list. Our team will confirm availability, pricing, and delivery schedule on WhatsApp.
-        </p>
-      </div>
-
-      <form id="inquiryForm" class="inquiry-card">
-            <label for="instType">Institution Type *</label>
-  <select id="instType" required>
-    <option value="School / College">School / College</option>
-    <option value="Hostel / Residential Campus">Hostel / Residential Campus</option>
-    <option value="Clinic / Doctor">Clinic / Doctor</option>
-    <option value="Hospital / Nursing Home">Hospital / Nursing Home</option>
-    <option value="Retail Pharmacy">Retail Pharmacy</option>
-  </select>
-
-        <label for="businessName">Institution / Clinic / Pharmacy Name *</label>
-        <input id="businessName" type="text" required placeholder="e.g., Sri Vidya Residential School / Clinic" />
-
-        <label for="dlNumber">GSTIN or Drug License No. (If applicable)</label>
-        <input id="dlNumber" type="text" placeholder="e.g., 29XXXXX... or KA-SG1-..." />
-
-        <label for="custPhone">Contact Person &amp; WhatsApp Number *</label>
-        <input id="custPhone" type="tel" required placeholder="e.g., 98765 43210" />
-
-        <label for="custItems">Required Items &amp; Quantities *</label>
-        <textarea id="custItems" rows="3" required placeholder="e.g., First-aid kit refills, 10 boxes Paracetamol, 5 boxes Surgical Gloves..."></textarea>
-
-        <button type="submit" class="btn btn-primary btn-full">Send Supply Inquiry on WhatsApp ↗</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="footer-brand">SRN PHARMA AND SURGICAL</div>
-        <p class="footer-copy">
-          Wholesale &amp; institutional pharmaceutical supplier serving schools, hostels, clinics, hospitals, and pharmacies across Shikaripura &amp; Shivamogga.
-        </p>
-      </div>
-      <div>
-        <h4>Licenses &amp; Registration</h4>
-        <ul class="footer-links">
-          <li>GSTIN: 29EWQPR8385K1Z4</li>
-          <li>Wholesale DL: KA-SG1-248990</li>
-          <li>Wholesale DL: KA-SG1-248991</li>
-          <li><a href="../index.html">Visit Swastik Plus Medicals (Retail) ↗</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Office &amp; Dispatch Hub</h4>
-        <ul class="footer-links">
-          <li id="footerAddress">Ground Floor 4th Shop, MAN 311/311/300, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga – 577427</li>
-          <li id="footerTimings">Mon–Sat, 9:00 AM – 8:30 PM</li>
-          <li id="footerPhone">+91 87222 08742</li>
-          <li><a href="mailto:srnpharmaandsurgical@gmail.com">srnpharmaandsurgical@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      &copy; <span id="year"></span> SRN Pharma and Surgical. All rights reserved.
-    </div>
+  <footer class="gw-footer">
+    &copy; <span id="year"></span> Kamma Ventures · Shikaripura, Shivamogga, Karnataka.
   </footer>
 
-  <!-- FLOATING WHATSAPP BUTTON -->
-  <a id="floatingWaBtn" href="#" class="floating-wa" aria-label="Chat on WhatsApp">💬 WhatsApp Desk</a>
-
-  <script src="script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
