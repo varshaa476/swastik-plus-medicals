@@ -193,6 +193,22 @@ const STAMP_GOAL = 5;
 const MIN_BILL_AMOUNT = 3000;
 const STAMP_IMAGE = "image.jpg";
 
+const CUSTOMER_STAMPS = {
+  "9876543210": 2,
+  "9876543211": 3,
+  "9876543212": 4,
+  "9876543213": 5
+};
+
+const STAMP_MESSAGES = {
+  0: "Fresh card, zero pressure! Repeat orders of ₹" + MIN_BILL_AMOUNT.toLocaleString("en-IN") + "+ (2nd visit onward) drop your first seal here.",
+  1: "Stamp #1 landed! That lonely little seal is already waiting for company.",
+  2: "Two down, three to go—your card is officially warming up!",
+  3: "Over the halfway mark! Just two more qualifying orders and that reward is yours.",
+  4: "So close we can almost hear the victory bell! One more order seals the whole card.",
+  5: "Full house—5 out of 5! Flash this number at the counter and claim your reward."
+};
+
 function renderStampCard(earnedCount) {
   const slotsEl = document.getElementById("stampSlots");
   if (!slotsEl) return;
@@ -221,16 +237,42 @@ if (checkStampBtn) {
   checkStampBtn.addEventListener("click", () => {
     const phone = (document.getElementById("stampPhone")?.value || "").replace(/\D/g, "");
     const statusEl = document.getElementById("stampStatus");
+
     if (phone.length !== 10) {
       renderStampCard(0);
       if (statusEl) statusEl.textContent = "Please enter a valid 10-digit mobile number.";
       return;
     }
-    renderStampCard(2);
-    if (statusEl) {
-      statusEl.textContent =
-        "Preview: stamps count from your 2nd billed order of ₹" +
-        MIN_BILL_AMOUNT.toLocaleString("en-IN") + "+.";
-    }
+
+    const earned = Object.prototype.hasOwnProperty.call(CUSTOMER_STAMPS, phone)
+      ? CUSTOMER_STAMPS[phone]
+      : 0;
+
+    const capped = Math.min(earned, STAMP_GOAL);
+    renderStampCard(capped);
+    if (statusEl) statusEl.textContent = STAMP_MESSAGES[capped];
   });
+}
+
+const srnRevealPoints = document.querySelectorAll("#sectors .sector-card, #why .why-card");
+
+if (srnRevealPoints.length) {
+  if ("IntersectionObserver" in window) {
+    const pointObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const group = Array.from(entry.target.parentElement.children);
+          const idx = Math.max(0, group.indexOf(entry.target));
+          entry.target.style.transitionDelay = idx * 120 + "ms";
+          entry.target.classList.add("show-point");
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    srnRevealPoints.forEach((el) => pointObserver.observe(el));
+  } else {
+    srnRevealPoints.forEach((el) => el.classList.add("show-point"));
+  }
 }

@@ -464,3 +464,19 @@ img { max-width: 100%; height: auto; display: block; }
   white-space: nowrap;
   pointer-events: none;
 }
+#sectors .sector-card,
+#why .why-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 8px 0;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.48s ease, transform 0.48s ease;
+}
+
+#sectors .sector-card.show-point,
+#why .why-card.show-point {
+  opacity: 1;
+  transform: translateY(0);
+}
