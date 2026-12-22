@@ -1,11 +1,13 @@
 const SHOP_INFO = {
   name: "Swastik Plus Medicals",
-  whatsapp: "919113066639",
-  phoneDisplay: "+91 91130 66639",
+  whatsapp: "918722208742",
+  phoneDisplay: "+91 87222 08742",
+  email: "Swastikplusmedicalsshikaripura@gmail.com",
   timings: "Mon–Sun, 8:00 AM – 10:00 PM",
   address: "Shop No 2, No. 340/340/325, GSS Road, Opp. Kanaka Park, Shikaripura, Shivamogga – 577427",
   license: "GSTIN: 29EWQPR8385K1Z4"
 };
+
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
 
@@ -249,7 +251,5 @@ if (whySection) {
 const mapQuery = encodeURIComponent(
   "Swastik Plus Medicals, GSS Road, Opposite Kanaka Park, Shikaripura, Shivamogga, Karnataka 577427"
 );
-const mapsBase = "https://google.com" + "/maps/search/?api=1&query=";
-setHref("mapDirectionsBtn", mapsBase + mapQuery);
-
-
+const mapsUrl = "https://google.com" + "/maps/search/?api=1&query=" + mapQuery;
+setHref("mapDirectionsBtn", mapsUrl);

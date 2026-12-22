@@ -3,266 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swastik Plus Medicals | Pharmacy, Healthcare &amp; Wellness in Shikaripura, Shivamogga</title>
-  <meta name="description" content="Swastik Plus Medicals supplies genuine prescription medicines, surgical essentials, and family health devices in Shikaripura, Shivamogga, Karnataka." />
+  <title>Kamma Ventures — Sake of Time and Trust | Shikaripura</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=27" />
-</head>
-<body class="page-home">
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a class="brand" href="#top">
-        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" rx="8" fill="#006b54" />
-          <path d="M17 9h6v8h8v6h-8v8h-6v-8H9v-6h8V9z" fill="#ffffff" />
-          <circle cx="31" cy="9" r="4" fill="#38bdf8" />
-        </svg>
-        <span class="brand-stack">
-          <span id="shopName">Swastik Plus Medicals</span>
-          <small>PHARMACY &amp; WELLNESS</small>
-        </span>
-      </a>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #051826 0%, #082338 50%, #0b2f28 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 20px 24px;
+    }
 
-      <nav id="mobileMenu" class="nav-links" aria-label="Main navigation">
-        <a href="#divisions">Divisions</a>
-        <a href="#promise">About Us</a>
-        <a href="#why">Why Us</a>
-        <a href="#catalog">Stock</a>
-        <a href="#inquiry">Contact</a>
-      </nav>
+    .gateway-main {
+      max-width: 960px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+    }
 
-      <div class="nav-actions">
-        <a class="icon-btn" id="headerCallBtn" href="tel:+9191130 66639" aria-label="Call shop">&#9742;</a>
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-        <a class="btn btn-rect btn-primary desktop-only" id="heroWaBtn" href="https://wa.me" target="_blank" rel="noopener">WhatsApp Order &#8599;</a>
-      </div>
-    </div>
-  </header>
+    .gw-kicker {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <p class="eyebrow">Your health. Our foundation.</p>
-        <h1 class="hero-title">
-          Trusted Medicines. Reliable Care. Everyday <em>Wellness.</em>
-        </h1>
-        <p class="hero-copy">
-          Swastik Plus Medicals supplies batch-verified prescription medicines, surgical essentials, and family health devices across Shikaripura, Shivamogga, Karnataka.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-rect btn-primary" href="#inquiry">Send Prescription List &#8599;</a>
-          <a class="btn btn-rect btn-outline" href="#catalog">Explore Available Stock &#8599;</a>
-          <a id="mapDirectionsBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Get Directions 📍</a>
-        </div>
-        <div class="hero-meta">
-          <span id="shopTimings">Mon–Sun, 8:00 AM – 10:00 PM</span>
-          <span class="dot" aria-hidden="true">•</span>
-          <span id="shopAddress">Shikaripura, Shivamogga, Karnataka</span>
-          <span class="dot" aria-hidden="true">•</span>
-          <span id="shopLicense">DL No: Pending verification</span>
-        </div>
-      </div>
-    </section>
+    .gw-title {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      margin: 6px 0;
+      color: #ffffff;
+    }
 
-    <section id="divisions" class="section">
-      <div class="container">
-        <p class="eyebrow">Our pharmacy divisions</p>
-        <h2 class="section-title">Three divisions. One trusted pharmacy.</h2>
-        <p class="section-sub">
-          From daily chronic-care prescriptions to surgical supplies and home monitoring devices, every shelf is organized for fast, accurate dispensing.
-        </p>
+    .gw-slogan {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 40px;
+    }
 
-        <div class="grid-3">
-          <article class="division-card">
-            <div class="division-visual visual-rx"><span>01 / RX &amp; OTC</span></div>
-            <div class="division-body">
-              <h3>Prescription &amp; OTC Medicines</h3>
-              <p>BP, diabetes, thyroid, antibiotics, fever relief, syrups, and daily clinic prescriptions dispensed with batch verification.</p>
-              <a class="text-link" href="#catalog">Explore Medicines &#8599;</a>
-            </div>
-          </article>
+    .gw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      text-align: left;
+    }
 
-          <article class="division-card">
-            <div class="division-visual visual-surgical"><span>02 / SURGICAL</span></div>
-            <div class="division-body">
-              <h3>Surgical &amp; First Aid Supplies</h3>
-              <p>Sterile dressings, bandages, cotton rolls, antiseptic solutions, crepe wraps, masks, gloves, and wound-care kits.</p>
-              <a class="text-link" href="#catalog">Explore Surgical Care &#8599;</a>
-            </div>
-          </article>
+    .gw-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
 
-          <article class="division-card">
-            <div class="division-visual visual-devices"><span>03 / WELLNESS</span></div>
-            <div class="division-body">
-              <h3>Devices, Baby &amp; Wellness</h3>
-              <p>Digital BP monitors, glucometers, test strips, nebulizers, baby nutrition, vitamins, ORS hydration, and skin care.</p>
-              <a class="text-link" href="#catalog">Explore Wellness &#8599;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    .gw-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+    }
 
-    <section id="promise" class="section section-alt">
-      <div class="container split-grid">
-        <div class="promise-panel">
-          <p class="panel-kicker">Stocked with strict storage standards</p>
-          <p class="panel-quote">Checked for batch, seal, and expiry before every handover.</p>
-        </div>
-        <div>
-          <p class="eyebrow">The Swastik Plus promise</p>
-          <h2 class="section-title">Your family's health. Our commitment.</h2>
-          <p class="muted">
-            Serving families across Shikaripura, Shivamogga, we guide you clearly from your first WhatsApp stock check to final billing — with transparent MRP, GST invoicing, and zero guesswork on substitutes.
-          </p>
-          <ul class="promise-list">
-            <li>Genuine batch-tracked stock without compromise</li>
-            <li>Clear guidance on dosage labels and expiry dates</li>
-            <li>Quick WhatsApp confirmation before you visit</li>
-          </ul>
-          <a class="btn btn-rect btn-outline" id="heroCallBtn" href="tel:+9191130 66639">Call Pharmacy Desk &#8599;</a>
-        </div>
-      </div>
-    </section>
+    .gw-card.retail-card:hover { border-color: #6ee7b7; }
+    .gw-card.srn-card:hover { border-color: #38bdf8; }
 
-    <section id="why" class="section">
-      <div class="container">
-        <p class="eyebrow eyebrow-light">Why choose Swastik Plus</p>
-        <h2 class="section-title light-text">Confidence in every strip.</h2>
-        <div class="grid-3 why-grid">
-          <article class="why-card">
-            <h3>Verified Sourcing</h3>
-            <p>Medicines procured through authorized distributors with intact seals and clear batch numbers.</p>
-          </article>
-          <article class="why-card">
-            <h3>Expiry Monitoring</h3>
-            <p>Regular shelf audits keep near-expiry and expired items off the billing counter.</p>
-          </article>
-          <article class="why-card">
-            <h3>Clear GST Billing</h3>
-            <p>Itemized bills showing batch, expiry date, rate, and GST split for every purchase.</p>
-          </article>
-          <article class="why-card">
-            <h3>Fast Stock Checks</h3>
-            <p>Send a list on WhatsApp so items are packed and waiting when you reach the shop.</p>
-          </article>
-          <article class="why-card">
-            <h3>Attention to Detail</h3>
-            <p>Careful verification of medicine strength (mg/ml) and formulation against your prescription.</p>
-          </article>
-          <article class="why-card">
-            <h3>Consistent Availability</h3>
-            <p>Regular refills stocked for monthly BP, sugar, cardiac, and thyroid prescriptions.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    .gw-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
 
-    <section id="catalog" class="section section-alt">
-      <div class="container">
-        <p class="eyebrow">Live inventory</p>
-        <h2 class="section-title">What's available right now.</h2>
-        <div class="controls">
-          <input id="searchInput" class="search-input" type="search" placeholder="Search tablets, syrups, BP monitor, baby care..." />
-          <div id="categoryChips" class="chips" role="group" aria-label="Filter by category"></div>
-        </div>
-        <div id="itemGrid" class="grid-items"></div>
-        <p class="note">Schedule H and H1 prescription medicines are dispensed only against a valid doctor's prescription.</p>
-      </div>
-    </section>
+    .gw-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      background: #ffffff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
 
-    <section id="inquiry" class="section cta-band">
-      <div class="container cta-grid">
-        <div>
-          <p class="eyebrow eyebrow-light">Start with a quick message</p>
-          <h2 class="section-title light-text">Need medicines kept ready before you arrive?</h2>
-          <p class="cta-copy">
-            Send your item names or strengths below and it opens straight in WhatsApp with your list pre-filled.
-          </p>
-        </div>
-                <form id="inquiryForm" class="inquiry-card">
-          <label for="custName">Your Name</label>
-          <input id="custName" type="text" required placeholder="Enter your name" />
-          <label for="custPhone">Your Mobile / WhatsApp Number</label>
-          <input id="custPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
-          <label for="custItems">Medicines or Items Needed</label>
-          <textarea id="custItems" rows="3" required placeholder="Example: Dolo 650, digital thermometer, ORS packets..."></textarea>
-          <button class="btn btn-rect btn-primary btn-full" type="submit">Send List via WhatsApp &#8599;</button>
-        </form>
-      </div>
-    </section>
-  </main>
+    .gw-logo-square {
+      border-radius: 12px;
+    }
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong class="footer-brand" id="footerShopName">Swastik Plus Medicals</strong>
-        <p class="footer-copy">Genuine medicines. Reliable care. Everyday wellness in Shikaripura, Shivamogga, Karnataka.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul class="footer-links">
-          <li><a href="#divisions">Pharmacy Divisions</a></li>
-          <li><a href="#promise">About Us</a></li>
-          <li><a href="#why">Why Choose Us</a></li>
-          <li><a href="#catalog">Available Stock</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Let's Connect</h4>
-        <p class="footer-copy">Shikaripura, Shivamogga, Karnataka</p>
-        <a class="text-link" href="https://google.com" target="_blank" rel="noopener">Open directions in Google Maps &#8599;</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      &copy; <span id="year"></span> Swastik Plus Medicals. All rights reserved.
-    </div>
-  </footer>
+    .gw-logo-round {
+      border-radius: 50%;
+      padding: 3px;
+    }
 
-    <style>
-    @media (max-width: 768px) {
-      .site-header {
-        backdrop-filter: none !important;
-      }
-      #mobileMenu {
-        display: none;
-      }
-      #mobileMenu.open {
-        display: flex !important;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: flex-start;
-        background: #ffffff;
-        border-bottom: 1px solid #d5e6ef;
-        padding: 14px 16px;
-        gap: 12px;
-        z-index: 9999;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-      }
+    .gw-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .badge-green { background: #006b54; color: #ffffff; }
+    .badge-blue { background: #0369a1; color: #ffffff; }
+
+    .gw-card h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .gw-card p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .gw-meta {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .gw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 6px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .gw-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-green { background: #006b54; }
+    .btn-blue { background: #0369a1; }
+
+    .gw-footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.82rem;
+      color: #94a3b8;
     }
   </style>
-  <script src="script.js?v=32"></script>
+</head>
+<body>
+
+  <main class="gateway-main">
+    <div class="gw-kicker">Welcome To</div>
+    <h1 class="gw-title">KAMMA VENTURES</h1>
+    <div class="gw-slogan">Sake of Time and Trust</div>
+
+    <div class="gw-grid">
+      <article class="gw-card retail-card">
+        <div>
+          <div class="gw-head">
+            <img src="swastik-logo.png" alt="Swastik Plus Medicals Logo" class="gw-logo gw-logo-square" />
+            <span class="gw-badge badge-green">Retail Pharmacy</span>
+          </div>
+          <h2>Swastik Plus Medicals</h2>
+          <p>
+            For families &amp; walk-in customers: daily prescriptions, wellness essentials, baby care, and home surgical items with quick WhatsApp availability checks.
+          </p>
+          <div class="gw-meta">GSS Road, Opp. Kanaka Park, Shikaripura – 577427</div>
+        </div>
+        <a href="retail.html" class="gw-btn btn-green">Explore Swastik Plus →</a>
+      </article>
+
+      <article class="gw-card srn-card">
+        <div>
+          <div class="gw-head">
+            <img src="SRN/image.jpg" alt="SRN Pharma and Surgical Emblem" class="gw-logo gw-logo-round" />
+            <span class="gw-badge badge-blue">Pharmaceutical Supplier</span>
+          </div>
+          <h2>SRN Pharma and Surgical</h2>
+          <p>
+            For schools, hostels, clinics, nursing homes, hospitals &amp; pharmacies: bulk medicines, first-aid kits, and surgical consumables with GST &amp; DL billing.
+          </p>
+          <div class="gw-meta">Sarvananda Complex, Shishu Vihar Road, Shikaripura – 577427</div>
+        </div>
+        <a href="SRN/index.html" class="gw-btn btn-blue">Explore SRN Pharma →</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="gw-footer">
+    &copy; <span id="year"></span> Kamma Ventures · Shikaripura, Shivamogga, Karnataka.
+  </footer>
+
   <script>
-    (function () {
-      var btn = document.getElementById("menuToggle");
-      var box = document.getElementById("mobileMenu");
-      if (!btn || !box) return;
-      btn.onclick = function () {
-        var open = box.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(open));
-      };
-      box.querySelectorAll("a").forEach(function (a) {
-        a.onclick = function () {
-          box.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        };
-      });
-    })();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

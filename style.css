@@ -93,16 +93,8 @@ svg {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  object-fit: contain;
+  object-fit: cover;
   flex-shrink: 0;
-}
-
-.brand-logo rect {
-  fill: var(--green);
-}
-
-.brand-logo circle {
-  fill: #38bdf8;
 }
 
 .brand-stack {
@@ -768,3 +760,54 @@ padding-bottom: 4px;
 flex-shrink: 0;
 }
 }
+.floating-wa {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.floating-wa:hover {
+  transform: translateY(-3px);
+  background: #15803d;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: url("swastik-logo.png") center / 112% no-repeat;
+  border-radius: 28px;
+  opacity: 0.26;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .hero::before {
+    width: 220px;
+    height: 220px;
+    opacity: 0.22;
+  }
+}
+

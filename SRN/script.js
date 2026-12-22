@@ -1,0 +1,192 @@
+const SRN_INFO = {
+  name: "SRN PHARMA AND SURGICAL",
+  whatsapp: "918722208742",
+  phoneDisplay: "+91 87222 08742",
+  email: "srnpharmaandsurgical@gmail.com",
+  timings: "Mon–Sat, 9:00 AM – 8:30 PM",
+  address: "Ground Floor 4th Shop, MAN 311/311/300, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga – 577427",
+  license: "DL: KA-SG1-248990 / 248991 · GSTIN: 29EWQPR8385K1Z4"
+};
+
+
+const supplyCatalog = [
+  {
+    name: "School & Hostel First-Aid Supplies",
+    category: "First-Aid & Hygiene",
+    desc: "Antiseptic liquids, sterile gauze, adhesive bandages, cotton rolls, ORS packets, and basic sick-room care."
+  },
+  {
+    name: "Campus Disinfectants & Hygiene Stock",
+    category: "First-Aid & Hygiene",
+    desc: "Bulk hand sanitizers, surface disinfectants, phenyl, masks, and hygiene consumables for schools & hostels."
+  },
+  {
+    name: "Branded & Generic Medicine Boxes",
+    category: "Pharma",
+    desc: "Box-quantity tablets, capsules, syrups, and chronic care formulations for clinics, hospitals, and pharmacies."
+  },
+  {
+    name: "Injectables, IV Fluids & Acute Care",
+    category: "Pharma",
+    desc: "Hospital-grade vials, ampoules, IV fluids, and emergency ward formulations (valid DL/institutional credentials)."
+  },
+  {
+    name: "Syringes, IV Sets & Surgical Disposables",
+    category: "Surgicals",
+    desc: "Carton supply of disposable syringes, needles, scalp vein sets, cannulas, and sterile surgical gloves."
+  },
+  {
+    name: "Diagnostic Monitors & Test Strips",
+    category: "Diagnostics",
+    desc: "Digital BP apparatus, glucometers, blood glucose test strips, pulse oximeters, and thermometers."
+  }
+];
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+function setHref(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.href = value;
+}
+
+function buildWhatsAppUrl(message) {
+  return "https://wa.me" + SRN_INFO.whatsapp + "?text=" + encodeURIComponent(message);
+}
+
+setText("shopName", SRN_INFO.name);
+setText("shopTimings", SRN_INFO.timings);
+setText("shopLicense", SRN_INFO.license);
+setText("footerTimings", SRN_INFO.timings);
+setText("footerAddress", SRN_INFO.address);
+setText("footerPhone", SRN_INFO.phoneDisplay);
+setText("year", String(new Date().getFullYear()));
+
+setHref("headerCallBtn", "tel:+" + SRN_INFO.whatsapp);
+
+const defaultWaMsg = buildWhatsAppUrl(
+  "Hello " + SRN_INFO.name + ", we would like to inquire about wholesale/institutional medical supply."
+);
+setHref("headerWaBtn", defaultWaMsg);
+setHref("floatingWaBtn", defaultWaMsg);
+
+// Google Maps Directions (works on both laptop and mobile)
+const mapQuery = encodeURIComponent(
+  "SRN Pharma and Surgical, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga, Karnataka 577427"
+);
+const mapsUrl = "https://google.com" + "/maps/search/?api=1&query=" + mapQuery;
+setHref("mapDirectionsBtn", mapsUrl);
+
+// Mobile Menu
+const menuBtn = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+// Supply Range Filtering
+let activeCategory = "All";
+const chipsEl = document.getElementById("categoryChips");
+const gridEl = document.getElementById("itemGrid");
+const searchEl = document.getElementById("searchInput");
+
+function renderChips() {
+  if (!chipsEl) return;
+  const categories = ["All", ...new Set(supplyCatalog.map((item) => item.category))];
+  chipsEl.innerHTML = "";
+  categories.forEach((cat) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = cat === activeCategory ? "chip active" : "chip";
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      renderChips();
+      renderItems();
+    });
+    chipsEl.appendChild(btn);
+  });
+}
+
+function renderItems() {
+  if (!gridEl) return;
+  const query = searchEl ? searchEl.value.trim().toLowerCase() : "";
+  const filtered = supplyCatalog.filter((item) => {
+    const matchesCat = activeCategory === "All" || item.category === activeCategory;
+    const matchesQuery =
+      item.name.toLowerCase().includes(query) ||
+      item.desc.toLowerCase().includes(query) ||
+      item.category.toLowerCase().includes(query);
+    return matchesCat && matchesQuery;
+  });
+
+  gridEl.innerHTML = "";
+  filtered.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = item.category;
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const desc = document.createElement("p");
+    desc.textContent = item.desc;
+
+    const btn = document.createElement("a");
+    btn.className = "btn btn-primary btn-sm";
+    btn.textContent = "Add to Requirement ↗";
+    btn.href = "#inquiry";
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const itemsBox = document.getElementById("custItems");
+      if (itemsBox) {
+        itemsBox.value = itemsBox.value.trim()
+          ? itemsBox.value.trim() + ", " + item.name
+          : item.name;
+      }
+      document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("businessName")?.focus();
+    });
+
+    card.append(badge, title, desc, btn);
+    gridEl.appendChild(card);
+  });
+}
+
+if (searchEl) searchEl.addEventListener("input", renderItems);
+
+// Institutional Quotation Form
+const inquiryForm = document.getElementById("inquiryForm");
+if (inquiryForm) {
+  inquiryForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const instType = document.getElementById("instType").value;
+    const biz = document.getElementById("businessName").value.trim();
+    const dl = document.getElementById("dlNumber").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const items = document.getElementById("custItems").value.trim();
+
+    const msg =
+      "Hello " + SRN_INFO.name + ",\n" +
+      "Sector: " + instType + "\n" +
+      "Institution/Business: " + biz + "\n" +
+      (dl ? "GST/DL No: " + dl + "\n" : "") +
+      "Contact: " + phone + "\n" +
+      "Supply Requirement:\n" + items;
+
+    inquiryForm.reset();
+    window.location.href = buildWhatsAppUrl(msg);
+  });
+}
+
+renderChips();
+renderItems();
+

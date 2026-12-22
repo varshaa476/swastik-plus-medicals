@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRN Pharma &amp; Surgical | Pharmaceutical Supplier — Shikaripura</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <img src="image.jpg" alt="SRN Logo" class="brand-logo" />
+        <div class="brand-stack">
+          <span id="shopName">SRN PHARMA AND SURGICAL</span>
+          <small>PHARMACEUTICAL SUPPLIER · SHIKARIPURA</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="mobileMenu">
+        <a href="#sectors">Sectors We Supply</a>
+        <a href="#catalog">Supply Range</a>
+        <a href="#why">Why SRN</a>
+        <a href="#inquiry">Bulk Quotation</a>
+        <a href="../index.html" class="retail-link">Swastik Plus Retail ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="headerCallBtn" href="tel:+918722208742" class="btn btn-outline btn-sm desktop-only">Call Desk</a>
+        <a id="headerWaBtn" href="#" class="btn btn-primary btn-sm">WhatsApp Desk</a>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO WITH CIRCULAR EMBLEM STICKER -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-inner">
+        <p class="eyebrow">Institutional &amp; Wholesale Medical Supply · Shikaripura</p>
+        <h1 class="hero-title">SRN PHARMA <em>&amp;</em> SURGICAL</h1>
+        <p class="hero-slogan">Pharmaceutical Supplier</p>
+        <p class="hero-copy">
+          Dedicated wholesale and institutional supply of medicines, first-aid essentials, and surgical consumables for <strong>schools, hostels, clinics, nursing homes, hospitals, and retail pharmacies</strong> across Shikaripura and Shivamogga district.
+        </p>
+
+        <div class="btn-row">
+          <a href="#inquiry" class="btn btn-primary">Request Institutional Quotation ↗</a>
+          <a id="mapDirectionsBtn" href="#footerAddress" class="btn btn-outline">Get Directions ↗</a>
+        </div>
+
+        <div class="hero-meta">
+          <span id="shopTimings">Mon–Sat, 9:00 AM – 8:30 PM</span>
+          <span class="dot">•</span>
+          <span id="shopLicense">DL: KA-SG1-248990 / 248991 · GSTIN: 29EWQPR8385K1Z4</span>
+        </div>
+      </div>
+
+      <!-- CLIENT'S CIRCULAR EMBLEM STICKER -->
+      <div class="sticker-frame">
+        <img src="image.jpg" alt="SRN Pharma and Surgical Official Emblem" class="sticker-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS WE SUPPLY (SCHOOLS, HOSTELS, CLINICS, HOSPITALS) -->
+  <section id="sectors" class="section">
+    <div class="container">
+      <p class="eyebrow">Institutional Supply Network</p>
+      <h2 class="section-title">Who we supply across Shikaripura &amp; Shivamogga.</h2>
+      <p class="section-sub">Reliable batch-verified medical stock and GST-compliant billing tailored to each institution's procurement needs.</p>
+
+      <div class="grid-4">
+        <article class="sector-card">
+          <div class="sector-num">01</div>
+          <h3>Schools &amp; Colleges</h3>
+          <p>Infirmary first-aid kits, fever and minor injury care, ORS hydration packs, and campus hygiene supplies.</p>
+        </article>
+
+        <article class="sector-card">
+          <div class="sector-num">02</div>
+          <h3>Hostels &amp; Campuses</h3>
+          <p>Monthly warden medical stock, antiseptic solutions, dressings, and student health room essentials.</p>
+        </article>
+
+        <article class="sector-card">
+          <div class="sector-num">03</div>
+          <h3>Clinics &amp; Nursing Homes</h3>
+          <p>OPD medicines, disposable syringes, IV sets, surgical gloves, gauze rolls, and diagnostic strips.</p>
+        </article>
+
+        <article class="sector-card">
+          <div class="sector-num">04</div>
+          <h3>Hospitals &amp; Pharmacies</h3>
+          <p>Box- and carton-quantity branded &amp; generic formulations with scheduled local route replenishment.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE SUPPLY RANGE -->
+  <section id="catalog" class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">Product Divisions</p>
+      <h2 class="section-title">Search supply categories &amp; build your requirement list</h2>
+      <p class="section-sub">Filter by category or click "Add to Requirement ↗" to include items in your quotation request.</p>
+
+      <div class="controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search supplies (e.g., first-aid, syringes, gloves, tablets)..." />
+        <div id="categoryChips" class="chips"></div>
+      </div>
+
+      <div id="itemGrid" class="grid-items"></div>
+    </div>
+  </section>
+
+  <!-- WHY SRN (DARK THEME) -->
+  <section id="why" class="section">
+    <div class="container">
+      <p class="eyebrow eyebrow-light">Why Institutions Choose SRN</p>
+      <h2 class="section-title light-text">Licensed supply. Clear GST documentation.</h2>
+      <div class="grid-3">
+        <div class="why-card">
+          <h3>Licensed &amp; GST Compliant</h3>
+          <p>Registered wholesale distributor (Form 20B &amp; 21B) providing proper GST invoices for school, hostel, and hospital audits.</p>
+        </div>
+        <div class="why-card">
+          <h3>Batch &amp; Expiry Traceability</h3>
+          <p>Direct sourcing from authorized pharmaceutical channels with strict cold-chain and expiry verification.</p>
+        </div>
+        <div class="why-card">
+          <h3>Timely Local Dispatch</h3>
+          <p>Prompt delivery from our Sarvananda Complex hub in Shikaripura to institutions across Shivamogga district.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTIONAL QUOTATION & BULK INQUIRY FORM -->
+  <section id="inquiry" class="section cta-band">
+    <div class="container cta-grid">
+      <div>
+        <p class="eyebrow eyebrow-light">Direct Supply Desk</p>
+        <h2 class="section-title light-text">Request a wholesale quote or monthly supply order.</h2>
+        <p class="cta-copy">
+          Select your institution type and share your required medicines or surgical list. Our team will confirm availability, pricing, and delivery schedule on WhatsApp.
+        </p>
+      </div>
+
+      <form id="inquiryForm" class="inquiry-card">
+            <label for="instType">Institution Type *</label>
+  <select id="instType" required>
+    <option value="School / College">School / College</option>
+    <option value="Hostel / Residential Campus">Hostel / Residential Campus</option>
+    <option value="Clinic / Doctor">Clinic / Doctor</option>
+    <option value="Hospital / Nursing Home">Hospital / Nursing Home</option>
+    <option value="Retail Pharmacy">Retail Pharmacy</option>
+  </select>
+
+        <label for="businessName">Institution / Clinic / Pharmacy Name *</label>
+        <input id="businessName" type="text" required placeholder="e.g., Sri Vidya Residential School / Clinic" />
+
+        <label for="dlNumber">GSTIN or Drug License No. (If applicable)</label>
+        <input id="dlNumber" type="text" placeholder="e.g., 29XXXXX... or KA-SG1-..." />
+
+        <label for="custPhone">Contact Person &amp; WhatsApp Number *</label>
+        <input id="custPhone" type="tel" required placeholder="e.g., 98765 43210" />
+
+        <label for="custItems">Required Items &amp; Quantities *</label>
+        <textarea id="custItems" rows="3" required placeholder="e.g., First-aid kit refills, 10 boxes Paracetamol, 5 boxes Surgical Gloves..."></textarea>
+
+        <button type="submit" class="btn btn-primary btn-full">Send Supply Inquiry on WhatsApp ↗</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">SRN PHARMA AND SURGICAL</div>
+        <p class="footer-copy">
+          Wholesale &amp; institutional pharmaceutical supplier serving schools, hostels, clinics, hospitals, and pharmacies across Shikaripura &amp; Shivamogga.
+        </p>
+      </div>
+      <div>
+        <h4>Licenses &amp; Registration</h4>
+        <ul class="footer-links">
+          <li>GSTIN: 29EWQPR8385K1Z4</li>
+          <li>Wholesale DL: KA-SG1-248990</li>
+          <li>Wholesale DL: KA-SG1-248991</li>
+          <li><a href="../index.html">Visit Swastik Plus Medicals (Retail) ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Office &amp; Dispatch Hub</h4>
+        <ul class="footer-links">
+          <li id="footerAddress">Ground Floor 4th Shop, MAN 311/311/300, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga – 577427</li>
+          <li id="footerTimings">Mon–Sat, 9:00 AM – 8:30 PM</li>
+          <li id="footerPhone">+91 87222 08742</li>
+          <li><a href="mailto:srnpharmaandsurgical@gmail.com">srnpharmaandsurgical@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; <span id="year"></span> SRN Pharma and Surgical. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a id="floatingWaBtn" href="#" class="floating-wa" aria-label="Chat on WhatsApp">💬 WhatsApp Desk</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
