@@ -192,6 +192,8 @@ renderItems();
 const STAMP_GOAL = 5;
 const MIN_BILL_AMOUNT = 3000;
 const STAMP_IMAGE = "image.jpg";
+const STAMP_API_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
+const STAMP_STORE = "srn";
 
 const CUSTOMER_STAMPS = {
   "9876543210": 2,
