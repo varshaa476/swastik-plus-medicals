@@ -8,7 +8,6 @@ const SHOP_INFO = {
   license: "GSTIN: 29EWQPR8385K1Z4"
 };
 
-
 const SHEET_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
 
 const inventory = [
@@ -65,7 +64,7 @@ function setHref(id, value) {
 }
 
 function buildWhatsAppUrl(message) {
-  return "https:/" + "/wa.me/" + SHOP_INFO.whatsapp + "?text=" + encodeURIComponent(message);
+  return ["https:", "", "wa.me", SHOP_INFO.whatsapp].join("/") + "?text=" + encodeURIComponent(message);
 }
 
 setText("shopName", SHOP_INFO.name);
@@ -196,6 +195,7 @@ if (inquiryForm) {
     e.preventDefault();
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
+    const email = (document.getElementById("custEmail")?.value || "").trim();
     const items = document.getElementById("custItems").value.trim();
 
     if (SHEET_URL.includes("/exec")) {
@@ -204,7 +204,7 @@ if (inquiryForm) {
         mode: "no-cors",
         keepalive: true,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ name, phone, items })
+        body: JSON.stringify({ store: "retail", name, phone, email, items })
       }).catch(() => {});
     }
 
@@ -218,6 +218,7 @@ if (inquiryForm) {
 
 renderChips();
 renderItems();
+
 const whySection = document.getElementById("why");
 if (whySection) {
   const whyCards = whySection.querySelectorAll(".why-card");
@@ -248,15 +249,17 @@ if (whySection) {
     revealWhySection();
   }
 }
+
 const mapQuery = encodeURIComponent(
   "Swastik Plus Medicals, GSS Road, Opposite Kanaka Park, Shikaripura, Shivamogga, Karnataka 577427"
 );
-const mapsUrl = "https://google.com" + "/maps/search/?api=1&query=" + mapQuery;
+const mapsUrl = ["https:", "", "www.google.com", "maps", "search", ""].join("/") + "?api=1&query=" + mapQuery;
 setHref("mapDirectionsBtn", mapsUrl);
+
 const STAMP_GOAL = 5;
 const MIN_BILL_AMOUNT = 999;
 const STAMP_IMAGE = "swastik-logo.png";
-const STAMP_API_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
+const STAMP_API_URL = SHEET_URL;
 const STAMP_STORE = "retail";
 
 const CUSTOMER_STAMPS = {
@@ -300,8 +303,8 @@ renderStampCard(2);
 
 const checkStampBtn = document.getElementById("checkStampBtn");
 if (checkStampBtn) {
-  checkStampBtn.addEventListener("click", () => {
-    const phone = (document.getElementById("stampPhone")?.value || "").replace(/\D/g, "");
+  checkStampBtn.addEventListener("click", async () => {
+    const phone = (document.getElementById("stampPhone")?.value || "").replace(/\D/g, "").slice(-10);
     const statusEl = document.getElementById("stampStatus");
 
     if (phone.length !== 10) {
@@ -310,12 +313,24 @@ if (checkStampBtn) {
       return;
     }
 
-    const earned = Object.prototype.hasOwnProperty.call(CUSTOMER_STAMPS, phone)
-      ? CUSTOMER_STAMPS[phone]
-      : 0;
+    if (statusEl) statusEl.textContent = "Checking your stamps...";
+
+    let earned = 0;
+    try {
+      const res = await fetch(
+        STAMP_API_URL + "?store=" + encodeURIComponent(STAMP_STORE) + "&phone=" + encodeURIComponent(phone)
+      );
+      const data = await res.json();
+      earned = Number(data.earned || 0);
+    } catch (err) {
+      earned = Object.prototype.hasOwnProperty.call(CUSTOMER_STAMPS, phone)
+        ? CUSTOMER_STAMPS[phone]
+        : 0;
+    }
 
     const capped = Math.min(earned, STAMP_GOAL);
     renderStampCard(capped);
     if (statusEl) statusEl.textContent = STAMP_MESSAGES[capped];
   });
 }
+

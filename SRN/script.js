@@ -8,7 +8,6 @@ const SRN_INFO = {
   license: "DL: KA-SG1-248990 / 248991 · GSTIN: 29EWQPR8385K1Z4"
 };
 
-
 const supplyCatalog = [
   {
     name: "School & Hostel First-Aid Supplies",
@@ -76,7 +75,7 @@ setHref("floatingWaBtn", defaultWaMsg);
 const mapQuery = encodeURIComponent(
   "SRN Pharma and Surgical, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga, Karnataka 577427"
 );
-const mapsUrl = "https://google.com" + "/maps/search/?api=1&query=" + mapQuery;
+const mapsUrl = ["https:", "", "www.google.com", "maps", "search", ""].join("/") + "?api=1&query=" + mapQuery;
 setHref("mapDirectionsBtn", mapsUrl);
 
 // Mobile Menu
@@ -163,6 +162,12 @@ function renderItems() {
 
 if (searchEl) searchEl.addEventListener("input", renderItems);
 
+const STAMP_GOAL = 5;
+const MIN_BILL_AMOUNT = 3000;
+const STAMP_IMAGE = "image.jpg";
+const STAMP_API_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
+const STAMP_STORE = "srn";
+
 // Institutional Quotation Form
 const inquiryForm = document.getElementById("inquiryForm");
 if (inquiryForm) {
@@ -172,7 +177,24 @@ if (inquiryForm) {
     const biz = document.getElementById("businessName").value.trim();
     const dl = document.getElementById("dlNumber").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
+    const email = (document.getElementById("custEmail")?.value || "").trim();
     const items = document.getElementById("custItems").value.trim();
+
+    if (STAMP_API_URL.includes("/exec")) {
+      fetch(STAMP_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          store: "srn",
+          name: [instType, biz, dl].filter(Boolean).join(" | "),
+          phone,
+          email,
+          items
+        })
+      }).catch(() => {});
+    }
 
     const msg =
       "Hello " + SRN_INFO.name + ",\n" +
@@ -189,11 +211,6 @@ if (inquiryForm) {
 
 renderChips();
 renderItems();
-const STAMP_GOAL = 5;
-const MIN_BILL_AMOUNT = 3000;
-const STAMP_IMAGE = "image.jpg";
-const STAMP_API_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
-const STAMP_STORE = "srn";
 
 const CUSTOMER_STAMPS = {
   "9876543210": 2,
@@ -236,8 +253,8 @@ renderStampCard(2);
 
 const checkStampBtn = document.getElementById("checkStampBtn");
 if (checkStampBtn) {
-  checkStampBtn.addEventListener("click", () => {
-    const phone = (document.getElementById("stampPhone")?.value || "").replace(/\D/g, "");
+  checkStampBtn.addEventListener("click", async () => {
+    const phone = (document.getElementById("stampPhone")?.value || "").replace(/\D/g, "").slice(-10);
     const statusEl = document.getElementById("stampStatus");
 
     if (phone.length !== 10) {
@@ -246,9 +263,20 @@ if (checkStampBtn) {
       return;
     }
 
-    const earned = Object.prototype.hasOwnProperty.call(CUSTOMER_STAMPS, phone)
-      ? CUSTOMER_STAMPS[phone]
-      : 0;
+    if (statusEl) statusEl.textContent = "Checking your stamps...";
+
+    let earned = 0;
+    try {
+      const res = await fetch(
+        STAMP_API_URL + "?store=" + encodeURIComponent(STAMP_STORE) + "&phone=" + encodeURIComponent(phone)
+      );
+      const data = await res.json();
+      earned = Number(data.earned || 0);
+    } catch (err) {
+      earned = Object.prototype.hasOwnProperty.call(CUSTOMER_STAMPS, phone)
+        ? CUSTOMER_STAMPS[phone]
+        : 0;
+    }
 
     const capped = Math.min(earned, STAMP_GOAL);
     renderStampCard(capped);

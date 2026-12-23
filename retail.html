@@ -33,7 +33,6 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="icon-btn" id="headerCallBtn" href="tel:+918722208742" aria-label="Call shop">&#9742;</a>
         <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
@@ -204,6 +203,8 @@
           <input id="custName" type="text" required placeholder="Enter your name" />
           <label for="custPhone">Your Mobile / WhatsApp Number</label>
           <input id="custPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+          <label for="custEmail">Email Address (Optional, for confirmation)</label>
+          <input id="custEmail" type="email" placeholder="Enter your email address" />
           <label for="custItems">Medicines or Items Needed</label>
           <textarea id="custItems" rows="3" required placeholder="Example: Dolo 650, digital thermometer, ORS packets..."></textarea>
           <button class="btn btn-rect btn-primary btn-full" type="submit">Send List via WhatsApp &#8599;</button>
