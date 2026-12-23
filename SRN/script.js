@@ -53,7 +53,7 @@ function setHref(id, value) {
 }
 
 function buildWhatsAppUrl(message) {
-  return "https://wa.me" + SRN_INFO.whatsapp + "?text=" + encodeURIComponent(message);
+  return ["https:", "", "wa.me", SRN_INFO.whatsapp].join("/") + "?text=" + encodeURIComponent(message || "");
 }
 
 setText("shopName", SRN_INFO.name);

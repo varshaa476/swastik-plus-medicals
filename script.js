@@ -1,44 +1,56 @@
-const SRN_INFO = {
-  name: "SRN PHARMA AND SURGICAL",
+const SHOP_INFO = {
+  name: "Swastik Plus Medicals",
   whatsapp: "918722208742",
   phoneDisplay: "+91 87222 08742",
-  email: "srnpharmaandsurgical@gmail.com",
-  timings: "Mon–Sat, 9:00 AM – 8:30 PM",
-  address: "Ground Floor 4th Shop, MAN 311/311/300, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga – 577427",
-  license: "DL: KA-SG1-248990 / 248991 · GSTIN: 29EWQPR8385K1Z4"
+  email: "Swastikplusmedicalsshikaripura@gmail.com",
+  timings: "Mon–Sun, 8:00 AM – 10:00 PM",
+  address: "Shop No 2, No. 340/340/325, GSS Road, Opp. Kanaka Park, Shikaripura, Shivamogga – 577427",
+  license: "GSTIN: 29EWQPR8385K1Z4"
 };
 
 
-const supplyCatalog = [
+const SHEET_URL = "https://script.google.com/macros/s/AKfycby9ASB3w7wHhGn9pTmg3wjbY9Nk9jFkRhV3v1tCyGvd6CRrKkm2ggJUAU6hDsW0dZli/exec";
+
+const inventory = [
   {
-    name: "School & Hostel First-Aid Supplies",
-    category: "First-Aid & Hygiene",
-    desc: "Antiseptic liquids, sterile gauze, adhesive bandages, cotton rolls, ORS packets, and basic sick-room care."
+    name: "Prescription Medicines",
+    category: "Medicines",
+    desc: "BP, diabetes, thyroid, antibiotics, and regular clinic prescriptions (valid Rx required)."
   },
   {
-    name: "Campus Disinfectants & Hygiene Stock",
-    category: "First-Aid & Hygiene",
-    desc: "Bulk hand sanitizers, surface disinfectants, phenyl, masks, and hygiene consumables for schools & hostels."
+    name: "Fever, Cold & Pain Relief",
+    category: "OTC",
+    desc: "Common tablets, syrups, balms, lozenges, and steam inhalers."
   },
   {
-    name: "Branded & Generic Medicine Boxes",
-    category: "Pharma",
-    desc: "Box-quantity tablets, capsules, syrups, and chronic care formulations for clinics, hospitals, and pharmacies."
+    name: "First Aid & Surgical",
+    category: "Surgical",
+    desc: "Bandages, cotton, antiseptic liquids, crepe wraps, masks, and gloves."
   },
   {
-    name: "Injectables, IV Fluids & Acute Care",
-    category: "Pharma",
-    desc: "Hospital-grade vials, ampoules, IV fluids, and emergency ward formulations (valid DL/institutional credentials)."
+    name: "Baby & Mother Care",
+    category: "Baby Care",
+    desc: "Diapers, wipes, baby soap, feeding bottles, and nutrition powders."
   },
   {
-    name: "Syringes, IV Sets & Surgical Disposables",
-    category: "Surgicals",
-    desc: "Carton supply of disposable syringes, needles, scalp vein sets, cannulas, and sterile surgical gloves."
+    name: "BP Monitor & Glucometer",
+    category: "Devices",
+    desc: "Digital blood pressure cuffs, sugar testing meters, lancets, and strips."
   },
   {
-    name: "Diagnostic Monitors & Test Strips",
-    category: "Diagnostics",
-    desc: "Digital BP apparatus, glucometers, blood glucose test strips, pulse oximeters, and thermometers."
+    name: "Vitamins & ORS Hydration",
+    category: "Wellness",
+    desc: "Multivitamins, calcium, iron supplements, protein drinks, and electrolyte packs."
+  },
+  {
+    name: "Skin & Personal Care",
+    category: "Wellness",
+    desc: "Medicated soaps, antifungal creams, sunscreens, and oral care."
+  },
+  {
+    name: "Ayurvedic & Herbal",
+    category: "OTC",
+    desc: "Cough syrups, digestive tonics, joint oils, and immunity drops."
   }
 ];
 
@@ -53,33 +65,24 @@ function setHref(id, value) {
 }
 
 function buildWhatsAppUrl(message) {
-  return "https://wa.me" + SRN_INFO.whatsapp + "?text=" + encodeURIComponent(message);
+  return "https:/" + "/wa.me/" + SHOP_INFO.whatsapp + "?text=" + encodeURIComponent(message);
 }
 
-setText("shopName", SRN_INFO.name);
-setText("shopTimings", SRN_INFO.timings);
-setText("shopLicense", SRN_INFO.license);
-setText("footerTimings", SRN_INFO.timings);
-setText("footerAddress", SRN_INFO.address);
-setText("footerPhone", SRN_INFO.phoneDisplay);
+setText("shopName", SHOP_INFO.name);
+setText("footerShopName", SHOP_INFO.name);
+setText("shopTimings", SHOP_INFO.timings);
+setText("shopAddress", SHOP_INFO.address);
+setText("shopLicense", SHOP_INFO.license);
 setText("year", String(new Date().getFullYear()));
 
-setHref("headerCallBtn", "tel:+" + SRN_INFO.whatsapp);
-
-const defaultWaMsg = buildWhatsAppUrl(
-  "Hello " + SRN_INFO.name + ", we would like to inquire about wholesale/institutional medical supply."
+const telUrl = "tel:+" + SHOP_INFO.whatsapp;
+setHref("headerCallBtn", telUrl);
+setHref("heroCallBtn", telUrl);
+setHref(
+  "heroWaBtn",
+  buildWhatsAppUrl("Hello " + SHOP_INFO.name + ", I want to check medicine availability.")
 );
-setHref("headerWaBtn", defaultWaMsg);
-setHref("floatingWaBtn", defaultWaMsg);
 
-// Google Maps Directions (works on both laptop and mobile)
-const mapQuery = encodeURIComponent(
-  "SRN Pharma and Surgical, Sarvananda Complex, Shishu Vihar Road, Near HDFC Bank, Shikaripura, Shivamogga, Karnataka 577427"
-);
-const mapsUrl = "https://google.com" + "/maps/search/?api=1&query=" + mapQuery;
-setHref("mapDirectionsBtn", mapsUrl);
-
-// Mobile Menu
 const menuBtn = document.getElementById("menuToggle");
 const mobileMenu = document.getElementById("mobileMenu");
 if (menuBtn && mobileMenu) {
@@ -87,19 +90,28 @@ if (menuBtn && mobileMenu) {
     const isOpen = mobileMenu.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", String(isOpen));
   });
+
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
 }
 
-// Supply Range Filtering
 let activeCategory = "All";
 const chipsEl = document.getElementById("categoryChips");
 const gridEl = document.getElementById("itemGrid");
 const searchEl = document.getElementById("searchInput");
 
+function getCategories() {
+  return ["All", ...new Set(inventory.map((item) => item.category))];
+}
+
 function renderChips() {
   if (!chipsEl) return;
-  const categories = ["All", ...new Set(supplyCatalog.map((item) => item.category))];
   chipsEl.innerHTML = "";
-  categories.forEach((cat) => {
+  getCategories().forEach((cat) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = cat === activeCategory ? "chip active" : "chip";
@@ -116,16 +128,24 @@ function renderChips() {
 function renderItems() {
   if (!gridEl) return;
   const query = searchEl ? searchEl.value.trim().toLowerCase() : "";
-  const filtered = supplyCatalog.filter((item) => {
-    const matchesCat = activeCategory === "All" || item.category === activeCategory;
+  const filtered = inventory.filter((item) => {
+    const matchesCategory = activeCategory === "All" || item.category === activeCategory;
     const matchesQuery =
       item.name.toLowerCase().includes(query) ||
       item.desc.toLowerCase().includes(query) ||
       item.category.toLowerCase().includes(query);
-    return matchesCat && matchesQuery;
+    return matchesCategory && matchesQuery;
   });
 
   gridEl.innerHTML = "";
+  if (filtered.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "No matching item found. Send us a WhatsApp message to check stock.";
+    gridEl.appendChild(empty);
+    return;
+  }
+
   filtered.forEach((item) => {
     const card = document.createElement("article");
     card.className = "card";
@@ -138,60 +158,104 @@ function renderItems() {
     title.textContent = item.name;
 
     const desc = document.createElement("p");
+    desc.className = "item-desc";
     desc.textContent = item.desc;
 
-    const btn = document.createElement("a");
-    btn.className = "btn btn-primary btn-sm";
-    btn.textContent = "Add to Requirement ↗";
-    btn.href = "#inquiry";
-    btn.addEventListener("click", (e) => {
+    const link = document.createElement("a");
+    link.className = "btn btn-rect btn-primary btn-sm";
+    link.textContent = "Ask Availability ↗";
+    link.href = "#inquiry";
+    link.addEventListener("click", (e) => {
       e.preventDefault();
       const itemsBox = document.getElementById("custItems");
+      const nameBox = document.getElementById("custName");
       if (itemsBox) {
         itemsBox.value = itemsBox.value.trim()
           ? itemsBox.value.trim() + ", " + item.name
           : item.name;
       }
-      document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth" });
-      document.getElementById("businessName")?.focus();
+      const inquirySection = document.getElementById("inquiry");
+      if (inquirySection) {
+        inquirySection.scrollIntoView({ behavior: "smooth" });
+      }
+      if (nameBox) nameBox.focus();
     });
 
-    card.append(badge, title, desc, btn);
+    card.append(badge, title, desc, link);
     gridEl.appendChild(card);
   });
 }
 
-if (searchEl) searchEl.addEventListener("input", renderItems);
+if (searchEl) {
+  searchEl.addEventListener("input", renderItems);
+}
 
-// Institutional Quotation Form
 const inquiryForm = document.getElementById("inquiryForm");
 if (inquiryForm) {
   inquiryForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const instType = document.getElementById("instType").value;
-    const biz = document.getElementById("businessName").value.trim();
-    const dl = document.getElementById("dlNumber").value.trim();
+    const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     const items = document.getElementById("custItems").value.trim();
 
-    const msg =
-      "Hello " + SRN_INFO.name + ",\n" +
-      "Sector: " + instType + "\n" +
-      "Institution/Business: " + biz + "\n" +
-      (dl ? "GST/DL No: " + dl + "\n" : "") +
-      "Contact: " + phone + "\n" +
-      "Supply Requirement:\n" + items;
+    if (SHEET_URL.includes("/exec")) {
+      fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name, phone, items })
+      }).catch(() => {});
+    }
 
+    const url = buildWhatsAppUrl(
+      "Hello " + SHOP_INFO.name + ", my name is " + name + " (" + phone + "). Please check availability for:\n" + items
+    );
     inquiryForm.reset();
-    window.location.href = buildWhatsAppUrl(msg);
+    window.location.href = url;
   });
 }
 
 renderChips();
 renderItems();
+const whySection = document.getElementById("why");
+if (whySection) {
+  const whyCards = whySection.querySelectorAll(".why-card");
+
+  const revealWhySection = () => {
+    whySection.classList.add("in-view");
+    whyCards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add("visible");
+      }, 200 + index * 260);
+    });
+  };
+
+  if ("IntersectionObserver" in window) {
+    const whyObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealWhySection();
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    whyObserver.observe(whySection);
+  } else {
+    revealWhySection();
+  }
+}
+const mapQuery = encodeURIComponent(
+  "Swastik Plus Medicals, GSS Road, Opposite Kanaka Park, Shikaripura, Shivamogga, Karnataka 577427"
+);
+const mapsUrl = "https://google.com" + "/maps/search/?api=1&query=" + mapQuery;
+setHref("mapDirectionsBtn", mapsUrl);
 const STAMP_GOAL = 5;
-const MIN_BILL_AMOUNT = 3000;
-const STAMP_IMAGE = "image.jpg";
+const MIN_BILL_AMOUNT = 999;
+const STAMP_IMAGE = "swastik-logo.png";
 
 const CUSTOMER_STAMPS = {
   "9876543210": 2,
@@ -252,27 +316,4 @@ if (checkStampBtn) {
     renderStampCard(capped);
     if (statusEl) statusEl.textContent = STAMP_MESSAGES[capped];
   });
-}
-
-const srnRevealPoints = document.querySelectorAll("#sectors .sector-card, #why .why-card");
-
-if (srnRevealPoints.length) {
-  if ("IntersectionObserver" in window) {
-    const pointObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const group = Array.from(entry.target.parentElement.children);
-          const idx = Math.max(0, group.indexOf(entry.target));
-          entry.target.style.transitionDelay = idx * 120 + "ms";
-          entry.target.classList.add("show-point");
-          obs.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.15 }
-    );
-    srnRevealPoints.forEach((el) => pointObserver.observe(el));
-  } else {
-    srnRevealPoints.forEach((el) => el.classList.add("show-point"));
-  }
 }

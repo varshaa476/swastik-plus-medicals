@@ -35,7 +35,6 @@
       <div class="nav-actions">
         <a class="icon-btn" id="headerCallBtn" href="tel:+918722208742" aria-label="Call shop">&#9742;</a>
         <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-        <a class="btn btn-rect btn-primary desktop-only" id="heroWaBtn" href="https://wa.me" target="_blank" rel="noopener">WhatsApp Order &#8599;</a>
       </div>
     </div>
   </header>
@@ -266,23 +265,6 @@
       }
     }
   </style>
-  <script src="script.js?v=36"></script>
-  <script>
-    (function () {
-      var btn = document.getElementById("menuToggle");
-      var box = document.getElementById("mobileMenu");
-      if (!btn || !box) return;
-      btn.onclick = function () {
-        var open = box.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(open));
-      };
-      box.querySelectorAll("a").forEach(function (a) {
-        a.onclick = function () {
-          box.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-        };
-      });
-    })();
-  </script>
+  <script src="script.js?v=37"></script>
 </body>
 </html>
